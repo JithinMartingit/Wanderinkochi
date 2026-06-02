@@ -6,27 +6,27 @@ import { MediaStat } from '../types';
 export default function MediaKit() {
   const STATS: MediaStat[] = [
     {
-      label: 'ORGANIC INSTAGRAM REACH',
+      label: 'YOUTUBE & IG REACH',
       value: '280K+',
       change: '+14.2% MoM',
       icon: 'users',
     },
     {
-      label: 'ENGAGEMENT BENCHMARK',
-      value: '4.82%',
-      change: 'Industry avg: 1.8%',
+      label: 'VLOG RETENTION RATE',
+      value: '68.4%',
+      change: 'Industry avg: 35%',
       icon: 'trending',
     },
     {
-      label: 'MONTHLY IMPRESSIONS',
+      label: 'MONTHLY VIDEO VIEWS',
       value: '420K+',
-      change: '94% Reels Retention',
+      change: '94% Full-Reel Watch',
       icon: 'sparkles',
     },
     {
-      label: 'MEDIA KIT DOWNLOADED',
-      value: '180+',
-      change: 'Premium Agencies',
+      label: 'VERIFIED SPONSORS',
+      value: '22+',
+      change: 'Premium Travel Brands',
       icon: 'briefcase',
     },
   ];
@@ -42,17 +42,17 @@ export default function MediaKit() {
               PARTNERSHIP PORTAL
             </span>
             <h2 className="text-3xl md:text-4xl font-serif text-white tracking-[0.06em] font-light mt-1">
-              Digital Media Kit
+              Jithin&apos;s Creator Stats & Media Kit
             </h2>
             <p className="text-stone-400 text-xs md:text-sm font-light mt-2 max-w-xl">
-              Authentic audience metrics verified by Meta Insights. Built specifically for high-end hospitality, sustainable fashion, and lifestyle agencies looking to tell deep stories.
+              Authentic viewer metrics verified by Google & Meta Creator Analytics. Built specifically for luxury hospitality, eco-stays, and design labels looking to place integrated ads.
             </p>
           </div>
           <a
             href="#contact-form-section"
             className="flex items-center gap-2 text-amber-400 hover:text-amber-300 transition-colors font-mono tracking-widest text-[11px] font-bold mt-4 md:mt-0 uppercase border border-amber-500/30 rounded-full px-5 py-2 hover:bg-amber-500/5"
           >
-            BOOK COMPAGNIES <ArrowDown className="h-3.5 w-3.5 stroke-[2.5]" />
+            INQUIRE SPONSORSHIP <ArrowDown className="h-3.5 w-3.5 stroke-[2.5]" />
           </a>
         </div>
 
@@ -80,6 +80,7 @@ export default function MediaKit() {
                 <span className="text-[10px] font-mono text-emerald-500 mt-1 block">
                   {stat.change}
                 </span>
+
               </div>
             </div>
           ))}
@@ -92,13 +93,13 @@ export default function MediaKit() {
           <div className="lg:col-span-3 rounded-2xl bg-neutral-900/30 border border-stone-850 p-6 flex flex-col justify-between min-h-[340px]">
             <div>
               <span className="text-[9px] font-mono tracking-widest text-amber-400 font-bold uppercase">
-                CAMPAIGN CONVERSIONS
+                VLOG VIEWERSHIP SEGMENTS
               </span>
               <h3 className="text-xl font-serif text-white tracking-[0.05em] mt-1 leading-tight">
-                Impression Clicks & Reach Curve
+                Video Clicks & Watch Time Curve
               </h3>
               <p className="text-stone-400 text-xs font-light tracking-wide mt-1">
-                Audience retention on cinematic Travel Reels over the past 6 quarters.
+                Audience retention on Jithin Martin&apos;s cinematic travel episodes over the past 4 quarters.
               </p>
             </div>
 

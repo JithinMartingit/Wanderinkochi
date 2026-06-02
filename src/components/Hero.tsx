@@ -10,6 +10,21 @@ interface HeroProps {
 export default function Hero({ onScrollClick }: HeroProps) {
   const [soundEnabled, setSoundEnabled] = useState(false);
   const soundscapeRef = useRef<KochiSoundscape | null>(null);
+  const [timecode, setTimecode] = useState("00:00:00:00");
+
+  useEffect(() => {
+    let frame = 0;
+    const interval = setInterval(() => {
+      frame = (frame + 1) % 60;
+      const now = new Date();
+      const hrs = String(now.getHours()).padStart(2, '0');
+      const mins = String(now.getMinutes()).padStart(2, '0');
+      const secs = String(now.getSeconds()).padStart(2, '0');
+      const fStr = String(frame).padStart(2, '0');
+      setTimecode(`${hrs}:${mins}:${secs}:${fStr}`);
+    }, 16.66); // ~60fps
+    return () => clearInterval(interval);
+  }, []);
 
   // Initialize Soundscape engine on first click
   const toggleSound = () => {
@@ -62,6 +77,50 @@ export default function Hero({ onScrollClick }: HeroProps) {
         {/* Responsive Atmospheric Gradients */}
         <div className="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-900/60 to-black/70" />
         <div className="absolute inset-0 bg-gradient-to-r from-neutral-950/40 via-transparent to-neutral-950/40" />
+      </div>
+
+      {/* 1.5 Interactive Camera Viewfinder Overlay to emphasize filmmaker perspective */}
+      <div className="absolute inset-4 sm:inset-6 md:inset-8 z-10 pointer-events-none border border-white/5 rounded-2xl flex flex-col justify-between p-4 mix-blend-screen select-none select-none">
+        {/* Corner camera brackets */}
+        <div className="absolute top-0 left-0 w-6 h-6 border-t border-l border-white/20 rounded-tl-lg" />
+        <div className="absolute top-0 right-0 w-6 h-6 border-t border-r border-white/20 rounded-tr-lg" />
+        <div className="absolute bottom-0 left-0 w-6 h-6 border-b border-l border-white/20 rounded-bl-lg" />
+        <div className="absolute bottom-0 right-0 w-6 h-6 border-b border-r border-white/20 rounded-br-lg" />
+
+        {/* Framing & filming details top bar */}
+        <div className="flex justify-between items-center text-[9px] font-mono tracking-wider text-stone-400">
+          <div className="flex items-center gap-2 bg-black/40 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/5">
+            <span className="w-1.5 h-1.5 bg-red-500 rounded-full animate-pulse inline-block" />
+            <span className="font-semibold text-white">REC</span>
+            <span className="text-stone-300">4K DCI</span>
+            <span className="text-amber-400 font-bold hidden sm:inline">60FPS</span>
+          </div>
+          <div className="bg-black/40 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/5 text-stone-350 font-bold font-mono">
+            T-CODE {timecode}
+          </div>
+        </div>
+
+        {/* Center alignment markers (micro crosshair icon) */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-25">
+          <svg className="w-10 h-10 text-white" viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="1">
+            <line x1="20" y1="5" x2="20" y2="35" />
+            <line x1="5" y1="20" x2="35" y2="20" />
+            <circle cx="20" cy="20" r="4" />
+          </svg>
+        </div>
+
+        {/* Bottom camera specs bar */}
+        <div className="flex justify-between items-end text-[8.5px] sm:text-[9.5px] font-mono tracking-widest text-stone-400 w-full mt-auto">
+          <div className="bg-black/40 backdrop-blur-md px-2 py-0.5 rounded border border-white/5 flex gap-3 text-stone-300">
+            <span>F/2.8</span>
+            <span>1/50</span>
+            <span className="text-amber-400">ISO 400</span>
+          </div>
+          
+          <div className="bg-black/40 backdrop-blur-md px-2 py-0.5 rounded border border-white/5 flex items-center gap-1.5 text-stone-300">
+            <span>LUT: KOCHI_VLOG_V3</span>
+          </div>
+        </div>
       </div>
 
       {/* 2. Top Navigation Overlay */}
@@ -147,13 +206,13 @@ export default function Hero({ onScrollClick }: HeroProps) {
           className="flex flex-col gap-1.5"
         >
           <span className="text-[11px] sm:text-xs tracking-[0.55em] font-mono text-amber-400 font-semibold uppercase block select-none">
-            CURATED ADVENTURE DIARIES
+            FILMMAKER & TRAVEL CREATOR
           </span>
           <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-serif text-white tracking-[0.22em] font-light mt-2 selection:bg-amber-400 selection:text-black">
-            WANDER
+            JITHIN MARTIN
             <br />
             <span className="text-stone-300 font-extralight tracking-[0.3em] pl-4 inline-block">
-              IN <span className="text-stone-100 font-medium tracking-[0.25em]">KOCHI</span>
+              WANDER <span className="text-stone-100 font-medium tracking-[0.25em]">IN KOCHI</span>
             </span>
           </h1>
         </motion.div>
@@ -165,7 +224,7 @@ export default function Hero({ onScrollClick }: HeroProps) {
           transition={{ duration: 1, delay: 1 }}
           className="text-stone-300 text-xs sm:text-sm md:text-base font-light font-sans max-w-xl sm:max-w-2xl mt-8 tracking-[0.06em] leading-relaxed select-text select-none"
         >
-          Spicy sea air. Glowing Chinese nets. Saffron-hued spice houses. Discovering Kerala&apos;s timeless ports through the digital lenses of a local wanderer, photographer, and brand curator.
+          Spicy sea air. Glowing Chinese nets. Saffron-hued spice houses. Discovering Kerala&apos;s timeless ports through the digital lens of travel vlogger and cinematographer Jithin Martin.
         </motion.p>
 
         {/* Action Button */}
@@ -179,13 +238,13 @@ export default function Hero({ onScrollClick }: HeroProps) {
             onClick={onScrollClick}
             className="px-6 py-3 rounded-full bg-amber-500 hover:bg-amber-400 hover:scale-103 text-black text-xs font-mono font-bold tracking-[0.2em] uppercase transition-all duration-300 shadow-lg shadow-black/40 cursor-pointer"
           >
-            EXPLORE THE PORTFOLIO
+            WATCH VIDEOS & STORIES
           </button>
           <a
             href="#contact-form-section"
             className="px-6 py-3 rounded-full border border-stone-600 hover:border-amber-500/80 bg-neutral-900/30 hover:bg-neutral-900/70 text-stone-200 text-xs font-mono font-semibold tracking-[0.2em] uppercase transition-all duration-300"
           >
-            PARTNERSHIPS
+            SPONSORSHIPS & CO-LABS
           </a>
         </motion.div>
       </div>

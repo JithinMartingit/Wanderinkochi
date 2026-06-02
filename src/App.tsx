@@ -130,7 +130,7 @@ export default function App() {
                 </span>
               </div>
               <p className="text-stone-500 text-[11px] font-mono tracking-wide mt-1.5">
-                © 2026 JITHIN DEV. ALL RIGHTS CURATED.
+                © 2026 JITHIN MARTIN. ALL CREATIVE RIGHTS RESERVED.
               </p>
             </div>
 

@@ -79,7 +79,7 @@ export default function StoryHighlights() {
             Story Highlights
           </h2>
           <p className="text-stone-400 text-xs md:text-sm font-light mt-2 max-w-xl">
-            Click to view vertical immersive travel digests as featured on my social biological links.
+            Click to view vertical immersive travel digests as featured on Jithin Martin&apos;s social link-in-bio handles.
           </p>
         </div>
 
@@ -186,12 +186,12 @@ export default function StoryHighlights() {
                   <div className="flex items-center gap-2">
                     <div className="w-8 h-8 rounded-full border border-amber-500 overflow-hidden p-[1px]">
                       <div className="w-full h-full rounded-full bg-neutral-800 flex items-center justify-center text-xs font-bold text-amber-400">
-                        W
+                        JM
                       </div>
                     </div>
                     <div>
                       <h4 className="text-[11px] font-bold text-stone-100 tracking-[0.1em] uppercase">
-                        Wander In Kochi
+                        Jithin Martin
                       </h4>
                       <p className="text-[9px] text-stone-400 font-mono tracking-wide">
                         {activeStory.title} • {currentSlideIndex + 1}/{activeStory.slides.length}

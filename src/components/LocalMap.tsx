@@ -14,10 +14,10 @@ export default function LocalMap() {
         {/* Title Block */}
         <div className="flex flex-col mb-10 text-left">
           <span className="text-amber-500 font-mono text-[10px] tracking-[0.4em] uppercase font-bold">
-            LOCAL INTELLIGENCE
+            JITHIN Martin&apos;s COORDINATES
           </span>
           <h2 className="text-3xl font-serif text-white tracking-[0.06em] font-light mt-1">
-            Curated Kochi Map Guide
+            Jithin&apos;s Vlog Map Guide
           </h2>
           <p className="text-stone-400 text-xs md:text-sm font-light mt-2 max-w-xl">
             My personal diary. Click on each hotspot below to unlock real, locally tested cultural pathways and generational secret tips.

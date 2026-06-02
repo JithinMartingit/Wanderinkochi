@@ -14,17 +14,17 @@ export default function Pillars() {
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12">
           <div className="flex flex-col text-left">
             <span className="text-amber-500 font-mono text-[10px] tracking-[0.4em] uppercase font-bold">
-              THE STORY STRUCTURE
+              CINEMATIC PLAYLISTS
             </span>
             <h2 className="text-3xl md:text-4xl font-serif text-white tracking-[0.06em] font-light mt-1">
-              Curated Content Pillars
+              Vlog Series & Playlists
             </h2>
             <p className="text-stone-400 text-xs md:text-sm font-light mt-2 max-w-xl">
-              Authentic stories cropped to precise aspect ratios, driving valuable connections between forward-thinking global brands and conscious consumers.
+              Multi-part episodic documentaries designed for high retention, combining traditional heritage with breathtaking visual styling.
             </p>
           </div>
           <span className="text-stone-500 text-[10px] sm:text-xs font-mono tracking-widest uppercase mt-4 md:mt-0 select-none">
-            3 Core Portfolios • Verified Stats
+            3 Core Playlists • Verified Views
           </span>
         </div>
 
