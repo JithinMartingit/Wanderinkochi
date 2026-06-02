@@ -1,0 +1,6 @@
+{
+  "name": "Wander in Kochi",
+  "description": "A premium, highly interactive travel creator brand presence and digital media kit highlighting Kochi's best in travel, food, and culture.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
